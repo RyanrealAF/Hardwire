@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./styles/hardwire-studio.css";
+
 
 @layer base {
   :root {
