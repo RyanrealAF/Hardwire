@@ -105,7 +105,9 @@ export const MetronomeDrill: React.FC = () => {
     };
 
     const resumeFromBackground = () => {
-      if (disposed || document.hidden) return;
+      if (disposed || document.hidden || !suspended) return;
+      // Visibility and page lifecycle events can both fire for one resume.
+      // Resume only once so they cannot create duplicate timer chains.
       // Do not replay backgrounded beats. Start a fresh interval from now.
       suspended = false;
       nextTickAt = performance.now() + tickDuration;
