@@ -120,7 +120,9 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
       // Module 3 Widgets
       case 'quantize-groove-widget':
+      case 'quantize-ruler':
       case 'ab-groove-player':
+      case 'groove-ab-tester':
         return <SwingSliderWidget />;
       case 'swing-slider-widget':
         return <SwingSliderWidget />;
@@ -130,6 +132,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       case 'controlled-imperfection-triad':
         return <MicrotimingNudgeWidget />;
       case 'relational-groove-mixer':
+      case 'capability-matrix':
         return <RelationalGrooveMixer />;
       case 'human-machine-matrix':
       case 'arrangement-conversation':
