@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { User, onAuthStateChanged } from 'firebase/auth';
 import { auth, signInWithGoogle, logOut, loadUserProgress, saveUserProgress, UserProgressData } from '../lib/firebase';
+import { initializeFirstRunDiagnostics } from '../diagnostics/firstRunDiagnostics';
 
 interface AuthContextType {
   user: User | null;
@@ -21,6 +22,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       setUser(currentUser);
+      // Capture first launch locally even when signed out. If authentication is
+      // available, the same call also attempts the secure GitHub upload.
+      void initializeFirstRunDiagnostics(currentUser);
+
       if (currentUser) {
         // Load cloud progress
         const cloudData = await loadUserProgress(currentUser.uid);
@@ -41,6 +46,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setLoading(true);
       const signedInUser = await signInWithGoogle();
       if (signedInUser) {
+        // Retry a pending first-run report immediately after sign-in.
+        void initializeFirstRunDiagnostics(signedInUser);
         const cloudData = await loadUserProgress(signedInUser.uid);
         if (cloudData) {
           setUserProgress(cloudData);
