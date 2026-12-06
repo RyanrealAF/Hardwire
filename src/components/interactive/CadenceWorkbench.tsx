@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Play, Square, RotateCcw, Plus, Minus } from 'lucide-react';
+import { Play, Square, RotateCcw, Plus } from 'lucide-react';
 import { soundEngine } from '../../audio/soundEngine';
 
 interface Syllable {
@@ -48,8 +48,6 @@ export const CadenceWorkbench: React.FC = () => {
     stop();
     soundEngine.init();
     setIsPlaying(true);
-    const startedAt = performance.now();
-
     syllables.forEach((syllable, index) => {
       const delay = Math.max(0, index * slotMs + pocketMs);
       const timer = window.setTimeout(() => {
@@ -67,9 +65,6 @@ export const CadenceWorkbench: React.FC = () => {
       timersRef.current.push(timer);
     });
 
-    // A positive offset is deliberately a laid-back delivery. A negative
-    // offset is clipped at zero for this first syllable, not wrapped early.
-    void startedAt;
   };
 
   const updateSyllable = (id: number, patch: Partial<Syllable>) => {
