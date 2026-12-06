@@ -115,6 +115,8 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         return <FrequencyRangesEQ />;
       case 'signal-chain-widget':
         return <NotesFrequencyWidget />;
+      case 'signal-chain-flow':
+        return <FrequencyRangesEQ />;
       case 'm2-capstone-workbench':
         return <Module2Capstone />;
 
@@ -125,10 +127,12 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       case 'groove-ab-tester':
         return <SwingSliderWidget />;
       case 'swing-slider-widget':
+      case 'swing-shaper':
         return <SwingSliderWidget />;
       case 'microtiming-nudge':
         return <MicrotimingNudgeWidget />;
       case 'humanization-random':
+      case 'humanization-matrix':
       case 'controlled-imperfection-triad':
         return <MicrotimingNudgeWidget />;
       case 'relational-groove-mixer':
