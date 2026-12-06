@@ -10,6 +10,7 @@ import { SyncopationDisplacementWidget } from './interactive/SyncopationDisplace
 import { TempoDensityWidget } from './interactive/TempoDensityWidget';
 import { PianoRollWidget } from './interactive/PianoRollWidget';
 import { NotesFrequencyWidget } from './interactive/NotesFrequencyWidget';
+import { CadenceWorkbench } from './interactive/CadenceWorkbench';
 import {
   ChromaticKeyboardWidget,
   ScaleLockExplorer,
@@ -70,12 +71,16 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       case 'anapestic-engine':
         return <AnapesticEngineWidget />;
       case 'pocket-offset':
+      case 'pocket-explorer':
         return <PocketOffsetSimulator />;
       case 'subtraction-silence':
+      case 'silence-weaponizer':
         return <SubtractionSilenceWidget />;
       case 'syncopation-displacement':
+      case 'syncopation-lab':
         return <SyncopationDisplacementWidget />;
       case 'tempo-density':
+      case 'tempo-perceived-speed':
         return <TempoDensityWidget />;
       case 'm1-capstone-workbench':
         return <Module1Capstone />;
@@ -84,20 +89,29 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       case 'piano-roll-map':
         return <PianoRollWidget />;
       case 'notes-frequencies':
+      case 'frequency-physics':
         return <NotesFrequencyWidget />;
       case 'chromatic-keyboard':
+      case 'chromatic-wheel':
         return <ChromaticKeyboardWidget />;
       case 'scale-lock-explorer':
+      case 'scale-lock-studio':
         return <ScaleLockExplorer />;
       case 'chord-triad-builder':
+      case 'chord-builder':
         return <ChordTriadBuilder />;
+      case 'cadence-to-midi':
+        return <CadenceWorkbench />;
       case 'rhythm-grid-translator':
         return <PianoRollWidget />;
       case 'velocity-lane-widget':
+      case 'velocity-sculptor':
         return <VelocityLaneWidget />;
       case 'note-length-widget':
+      case 'note-length-lab':
         return <PianoRollWidget />;
       case 'frequency-ranges-eq':
+      case 'frequency-spectrum-eq':
         return <FrequencyRangesEQ />;
       case 'signal-chain-widget':
         return <NotesFrequencyWidget />;
