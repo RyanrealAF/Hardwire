@@ -127,7 +127,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FDFCFB] text-[#1A1A1A] flex flex-col font-sans selection:bg-[#C5A059] selection:text-white">
+    <div className="hardwire-studio min-h-screen flex flex-col font-sans selection:bg-[#C5A059] selection:text-white">
       {/* Sidebar Navigation */}
       <Sidebar
         currentLessonId={currentLessonId}
@@ -168,4 +168,3 @@ export default function App() {
     </div>
   );
 }
-
