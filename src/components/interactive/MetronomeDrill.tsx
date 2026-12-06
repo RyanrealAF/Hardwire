@@ -46,8 +46,40 @@ export const MetronomeDrill: React.FC = () => {
     const stepsPerBar = meter * subdivision;
     let step = 0;
     let nextTickAt = performance.now();
+    let disposed = false;
+    let suspended = document.hidden;
+
+    const clearScheduledTick = () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+
+    const scheduleNextTick = () => {
+      if (disposed || suspended || document.hidden) return;
+      const delay = Math.max(0, nextTickAt - performance.now());
+      timerRef.current = window.setTimeout(tick, delay);
+    };
 
     const tick = () => {
+      timerRef.current = null;
+      if (disposed || suspended || document.hidden) {
+        suspended = true;
+        return;
+      }
+
+      const now = performance.now();
+      const lateness = now - nextTickAt;
+
+      // Timers can be heavily throttled in background tabs or blocked by a
+      // busy main thread. Advance past missed slots and emit only one click.
+      if (lateness >= tickDuration) {
+        const missedTicks = Math.floor(lateness / tickDuration);
+        step = (step + missedTicks) % stepsPerBar;
+        nextTickAt += missedTicks * tickDuration;
+      }
+
       const beatIndex = Math.floor(step / subdivision);
       const subdivisionIndex = step % subdivision;
       setCurrentBeat(beatIndex + 1);
@@ -62,15 +94,44 @@ export const MetronomeDrill: React.FC = () => {
 
       step = (step + 1) % stepsPerBar;
       nextTickAt += tickDuration;
-      timerRef.current = window.setTimeout(tick, Math.max(0, nextTickAt - performance.now()));
+      scheduleNextTick();
     };
 
-    tick();
+    const pauseForBackground = () => {
+      suspended = true;
+      clearScheduledTick();
+      setCurrentBeat(0);
+      setCurrentSubdivision(0);
+    };
+
+    const resumeFromBackground = () => {
+      if (disposed || document.hidden) return;
+      // Do not replay backgrounded beats. Start a fresh interval from now.
+      suspended = false;
+      nextTickAt = performance.now() + tickDuration;
+      scheduleNextTick();
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) pauseForBackground();
+      else resumeFromBackground();
+    };
+
+    const handlePageHide = () => pauseForBackground();
+    const handlePageShow = () => resumeFromBackground();
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+    window.addEventListener('pageshow', handlePageShow);
+
+    if (!suspended) tick();
+
     return () => {
-      if (timerRef.current !== null) {
-        window.clearTimeout(timerRef.current);
-        timerRef.current = null;
-      }
+      disposed = true;
+      clearScheduledTick();
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
+      window.removeEventListener('pageshow', handlePageShow);
     };
   }, [isPlaying, bpm, meter, subdivision]);
 
