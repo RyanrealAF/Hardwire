@@ -1,0 +1,128 @@
+/* Build While Bleeding visual language adapted for Hardwire's working studio. */
+:root {
+  --hw-asphalt: #11100E;
+  --hw-raised: #1B1915;
+  --hw-panel: #23211D;
+  --hw-bone: #E7E0D4;
+  --hw-rust: #C2332B;
+  --hw-bronze: #C5A36A;
+  --hw-chrome: #B9BDC2;
+  --hw-line: #3A362F;
+  --hw-muted: #B9BDC2;
+}
+
+.hardwire-studio {
+  min-height: 100vh;
+  color: var(--hw-bone);
+  background: var(--hw-asphalt);
+  color-scheme: dark;
+}
+
+.hardwire-studio [class~="bg-[#FDFCFB]"],
+.hardwire-studio [class~="bg-[#FFFFFF]"],
+.hardwire-studio [class~="bg-white"] {
+  background-color: var(--hw-raised) !important;
+}
+
+.hardwire-studio [class~="bg-[#F7F3F0]"],
+.hardwire-studio [class~="bg-[#F0FDF4]"] {
+  background-color: var(--hw-panel) !important;
+}
+
+.hardwire-studio [class~="text-[#1A1A1A]"],
+.hardwire-studio [class~="text-[#2D2A26]"],
+.hardwire-studio [class~="text-[#4A453E]"] {
+  color: var(--hw-bone) !important;
+}
+
+.hardwire-studio [class~="text-[#8B8378]"] {
+  color: var(--hw-muted) !important;
+}
+
+.hardwire-studio [class~="border-[#E5E1DA]"],
+.hardwire-studio [class~="border-[#E5E1DA]/"] {
+  border-color: var(--hw-line) !important;
+}
+
+.hardwire-studio [class~="shadow-sm"] {
+  box-shadow: 0 10px 30px rgb(0 0 0 / 18%) !important;
+}
+
+.hardwire-studio h1,
+.hardwire-studio h2,
+.hardwire-studio h3,
+.hardwire-studio h4,
+.hardwire-studio h5 {
+  font-family: var(--font-display);
+  letter-spacing: .015em;
+}
+
+.hardwire-studio button,
+.hardwire-studio input,
+.hardwire-studio select,
+.hardwire-studio textarea {
+  font-family: var(--font-sans);
+}
+
+.hardwire-studio button {
+  min-height: 40px;
+  touch-action: manipulation;
+}
+
+.hardwire-studio input:not([type="range"]),
+.hardwire-studio select,
+.hardwire-studio textarea {
+  color: var(--hw-bone);
+  background-color: #11100E;
+  border-color: var(--hw-line);
+}
+
+.hardwire-studio input[type="range"] {
+  accent-color: var(--hw-bronze);
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.hardwire-studio :focus-visible {
+  outline: 2px solid var(--hw-bronze);
+  outline-offset: 3px;
+}
+
+.hardwire-studio ::selection {
+  color: var(--hw-asphalt);
+  background: var(--hw-bronze);
+}
+
+.hardwire-studio pre,
+.hardwire-studio code {
+  scrollbar-color: var(--hw-line) var(--hw-asphalt);
+}
+
+.hardwire-studio ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.hardwire-studio ::-webkit-scrollbar-track {
+  background: var(--hw-asphalt);
+}
+
+.hardwire-studio ::-webkit-scrollbar-thumb {
+  background: var(--hw-line);
+  border-radius: 999px;
+}
+
+.hardwire-studio ::-webkit-scrollbar-thumb:hover {
+  background: var(--hw-rust);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hardwire-studio *,
+  .hardwire-studio *::before,
+  .hardwire-studio *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -190,10 +190,12 @@ class SoundEngine {
 
   // --- MELODIC / HARMONIC SYNTHESIZERS ---
 
-  public playTone(freq: number, duration: number = 0.3, type: OscillatorType = 'sine', velocity: number = 100, customFilter?: BiquadFilterNode) {
+  public playTone(freq: number, duration: number = 0.3, type: OscillatorType = 'sine', velocity: number = 100, customFilter?: BiquadFilterNode, startAt?: number) {
     this.init();
     if (!this.ctx || !this.masterGain) return;
-    const t = this.ctx.currentTime;
+    // Optional AudioContext time lets sequencers place notes ahead of the
+    // JavaScript timer, keeping microtiming accurate even under UI load.
+    const t = Math.max(this.ctx.currentTime, startAt ?? this.ctx.currentTime);
     const vel = velocity / 127;
 
     const osc = this.ctx.createOscillator();

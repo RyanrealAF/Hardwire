@@ -6,16 +6,19 @@ interface NoteBlock {
   pitch: string;
   midi: number;
   step: number;
+  velocity: number;
 }
 
 export const PianoRollWidget: React.FC = () => {
   const [notes, setNotes] = useState<NoteBlock[]>([
-    { pitch: 'C4', midi: 60, step: 0 },
-    { pitch: 'E4', midi: 64, step: 4 },
-    { pitch: 'G4', midi: 67, step: 8 },
-    { pitch: 'B4', midi: 71, step: 12 }
+    { pitch: 'C4', midi: 60, step: 0, velocity: 112 },
+    { pitch: 'E4', midi: 64, step: 4, velocity: 92 },
+    { pitch: 'G4', midi: 67, step: 8, velocity: 100 },
+    { pitch: 'B4', midi: 71, step: 12, velocity: 82 }
   ]);
 
+  const [bpm, setBpm] = useState<number>(100);
+  const [velocity, setVelocity] = useState<number>(100);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [currentStep, setCurrentStep] = useState<number>(-1);
   const timerRef = useRef<number | null>(null);
@@ -42,8 +45,8 @@ export const PianoRollWidget: React.FC = () => {
     if (exists) {
       setNotes((prev) => prev.filter((n) => !(n.midi === midi && n.step === step)));
     } else {
-      soundEngine.playNote(midi, 0.3, 100, 'triangle');
-      setNotes((prev) => [...prev, { pitch, midi, step }]);
+      soundEngine.playNote(midi, 0.3, velocity, 'triangle');
+      setNotes((prev) => [...prev, { pitch, midi, step, velocity }]);
     }
   };
 
@@ -59,7 +62,6 @@ export const PianoRollWidget: React.FC = () => {
     }
 
     soundEngine.init();
-    const bpm = 100;
     const stepDurationMs = ((60 / bpm) * 4 * 1000) / 16;
     let step = 0;
 
@@ -68,7 +70,7 @@ export const PianoRollWidget: React.FC = () => {
 
       const stepNotes = notes.filter((n) => n.step === s);
       stepNotes.forEach((n) => {
-        soundEngine.playNote(n.midi, 0.25, 110, 'sawtooth');
+        soundEngine.playNote(n.midi, 0.25, n.velocity, 'sawtooth');
       });
 
       if (s % 4 === 0) soundEngine.playMetronome(undefined, s === 0);
@@ -83,7 +85,7 @@ export const PianoRollWidget: React.FC = () => {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [isPlaying, notes]);
+  }, [isPlaying, notes, bpm]);
 
   return (
     <div id="piano-roll-widget" className="p-6 md:p-8 rounded-2xl bg-[#FFFFFF] border border-[#E5E1DA] shadow-sm space-y-6 font-sans">
@@ -151,6 +153,8 @@ export const PianoRollWidget: React.FC = () => {
                     return (
                       <button
                         key={stepIdx}
+                        title={isSelected ? `Velocity ${notes.find((n) => n.midi === p.midi && n.step === stepIdx)?.velocity ?? 100}` : `Add ${p.label} at step ${stepIdx + 1}`}
+                        aria-label={isSelected ? `Remove ${p.label} at step ${stepIdx + 1}` : `Add ${p.label} at step ${stepIdx + 1}`}
                         onClick={() => toggleNote(p.label, p.midi, stepIdx)}
                         className={`h-6 rounded-xs border transition-all cursor-pointer ${
                           isSelected
@@ -170,6 +174,24 @@ export const PianoRollWidget: React.FC = () => {
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl bg-[#F7F3F0] border border-[#E5E1DA] p-4">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <label htmlFor="piano-roll-bpm" className="font-bold uppercase tracking-wider text-[#8B8378]">Sequence tempo</label>
+            <span className="font-mono font-bold text-[#1A1A1A]">{bpm} BPM</span>
+          </div>
+          <input id="piano-roll-bpm" type="range" min="50" max="180" value={bpm} onChange={(event) => setBpm(Number(event.target.value))} className="w-full accent-[#C5A059]" />
+        </div>
+        <div className="space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <label htmlFor="piano-roll-velocity" className="font-bold uppercase tracking-wider text-[#8B8378]">New-note velocity</label>
+            <span className="font-mono font-bold text-[#1A1A1A]">{velocity}/127</span>
+          </div>
+          <input id="piano-roll-velocity" type="range" min="1" max="127" value={velocity} onChange={(event) => setVelocity(Number(event.target.value))} className="w-full accent-[#C5A059]" />
+          <p className="text-[10px] text-[#8B8378]">Velocity changes the force of notes added from this point forward.</p>
         </div>
       </div>
 
