@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Play, RotateCcw, Volume2 } from 'lucide-react';
+import { RotateCcw, Volume2 } from 'lucide-react';
 import { soundEngine } from '../../audio/soundEngine';
 
 type CompareMode = 'bypass' | 'cut' | 'boost';
