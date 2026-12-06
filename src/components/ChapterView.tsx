@@ -11,6 +11,7 @@ import { TempoDensityWidget } from './interactive/TempoDensityWidget';
 import { PianoRollWidget } from './interactive/PianoRollWidget';
 import { NotesFrequencyWidget } from './interactive/NotesFrequencyWidget';
 import { CadenceWorkbench } from './interactive/CadenceWorkbench';
+import { FrequencyABLab } from './interactive/FrequencyABLab';
 import {
   ChromaticKeyboardWidget,
   ScaleLockExplorer,
@@ -111,8 +112,9 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       case 'note-length-lab':
         return <PianoRollWidget />;
       case 'frequency-ranges-eq':
-      case 'frequency-spectrum-eq':
         return <FrequencyRangesEQ />;
+      case 'frequency-spectrum-eq':
+        return <FrequencyABLab />;
       case 'signal-chain-widget':
         return <NotesFrequencyWidget />;
       case 'signal-chain-flow':
