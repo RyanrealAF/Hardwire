@@ -27,6 +27,13 @@ This branch expands the editable React source for The Hardwire Method. It is int
   - Audition playback with stress represented by contrasting tone and velocity.
 - Registered in `src/components/ChapterView.tsx` for the existing `cadence-to-midi` curriculum lesson.
 
+### Frequency A/B listening lab
+- `src/components/interactive/FrequencyABLab.tsx`
+  - Sweepable parametric center frequency with quick frequency presets.
+  - Bypass, −6 dB cut, and +4 dB boost auditions through the existing synthetic audio engine.
+  - Clear note that this is a reference oscillator exercise, not processing of an imported audio track.
+  - Registered to the existing `frequency-spectrum-eq` lesson.
+
 ### Piano-roll improvements
 - `src/components/interactive/PianoRollWidget.tsx`
   - Adjustable sequence tempo (50–180 BPM).
@@ -52,6 +59,7 @@ This branch expands the editable React source for The Hardwire Method. It is int
 ## Known follow-up work
 
 - The cadence workbench currently uses synthetic pitched pulses as a stress/timing guide, not spoken syllable playback or MIDI export.
+- The frequency A/B lab auditions a generated reference oscillator. It does not yet process uploaded/imported stems or audio files.
 - The piano roll remains a 16-step, single-octave editor. A next pass can add note length, drag-to-move, multi-octave range, drum lanes, pattern export, and undo.
 - The timing widgets use JavaScript timers for visual state. For a production sequencer, move event scheduling to a shared look-ahead scheduler and add cancellation/transport lifecycle handling.
 - Add automated tests for tap-tempo median calculation, grid-to-time conversion, and widget ID coverage.
