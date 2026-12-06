@@ -31,6 +31,13 @@ interface StoredDiagnostic {
 
 let uploadInProgress = false;
 
+function createId(): string {
+  if (typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+  const bytes = new Uint8Array(16);
+  window.crypto.getRandomValues(bytes);
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 function readStoredDiagnostic(): StoredDiagnostic | null {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -64,16 +71,16 @@ function createFirstRunReport(): FirstRunReport {
   try {
     installId = window.localStorage.getItem(installKey) || '';
     if (!installId) {
-      installId = window.crypto.randomUUID();
+      installId = createId();
       window.localStorage.setItem(installKey, installId);
     }
   } catch {
-    installId = window.crypto.randomUUID();
+    installId = createId();
   }
 
   return {
     schemaVersion: 1,
-    reportId: window.crypto.randomUUID(),
+    reportId: createId(),
     capturedAt: new Date().toISOString(),
     appVersion: '0.0.0',
     installId,
