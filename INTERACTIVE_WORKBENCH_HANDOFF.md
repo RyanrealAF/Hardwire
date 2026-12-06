@@ -4,6 +4,14 @@ This branch expands the editable React source for The Hardwire Method. It is int
 
 ## Changes in this branch
 
+### Build While Bleeding studio visual system
+- `src/styles/hardwire-studio.css` adds the portfolio's asphalt, bone, rust, bronze, and chrome palette as reusable studio tokens.
+- `src/index.css` loads the new scoped studio stylesheet.
+- `src/App.tsx` applies the dark studio shell to curriculum, lesson, navigation, and workbench surfaces.
+- `HARDWIRE_STUDIO_VISUAL_SYSTEM.md` documents the design translation, interaction patterns, implementation boundaries, and next engineering pass.
+- Big Shoulders Display is used for display hierarchy; Libre Franklin remains the working interface font.
+- Focus states, touch handling, range controls, scrollbars, and reduced-motion behavior are included in the scoped stylesheet.
+
 ### Timing and pocket controls
 - `src/components/interactive/MetronomeDrill.tsx`
   - Tap-tempo estimation using the median of recent tap intervals.
@@ -31,7 +39,7 @@ This branch expands the editable React source for The Hardwire Method. It is int
 - `src/components/interactive/FrequencyABLab.tsx`
   - Sweepable parametric center frequency with quick frequency presets.
   - Bypass, −6 dB cut, and +4 dB boost auditions through the existing synthetic audio engine.
-  - Clear note that this is a reference oscillator exercise, not processing of an imported audio track.
+  - This is a reference oscillator exercise, not processing of an imported audio track.
   - Registered to the existing `frequency-spectrum-eq` lesson.
 
 ### Piano-roll improvements
@@ -62,6 +70,7 @@ This branch expands the editable React source for The Hardwire Method. It is int
 - The frequency A/B lab auditions a generated reference oscillator. It does not yet process uploaded/imported stems or audio files.
 - The piano roll remains a 16-step, single-octave editor. A next pass can add note length, drag-to-move, multi-octave range, drum lanes, pattern export, and undo.
 - The timing widgets use JavaScript timers for visual state. For a production sequencer, move event scheduling to a shared look-ahead scheduler and add cancellation/transport lifecycle handling.
+- The portfolio reference file uploaded in this conversation ends partway through its embedded reference-art data. Its complete visual tokens and stylesheet patterns were inspectable; unseen or truncated behavior was not treated as a specification.
 - Add automated tests for tap-tempo median calculation, grid-to-time conversion, and widget ID coverage.
 
 Do not copy individual built files into the Android asset folder manually until the validated Vite build output is available.
