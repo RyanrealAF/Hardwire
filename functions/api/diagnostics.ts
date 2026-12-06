@@ -96,7 +96,7 @@ export const onRequestPost = async ({
 
   const authorization = request.headers.get('Authorization') || '';
   const tokenMatch = authorization.match(/^Bearer\s+(.+)$/i);
-  if (!tokenMatch) {
+  if (!tokenMatch || tokenMatch[1].length > 5000) {
     return Response.json({ error: 'Authentication required.' }, { status: 401 });
   }
 
