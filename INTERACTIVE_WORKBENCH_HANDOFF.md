@@ -19,6 +19,8 @@ This branch expands the editable React source for The Hardwire Method. It is int
   - Quarter, eighth, triplet, and sixteenth subdivisions.
   - 40–220 BPM range and live beat/subdivision indicators.
   - Drift-aware timeout scheduling.
+
+- Background/resume safety: the metronome clears its timer chain when the document is hidden or the page is hidden, then re-anchors on resume. It skips elapsed slots after timer throttling and emits at most one current click rather than replaying missed clicks. Duplicate visibility/page lifecycle resume events are guarded against creating multiple timer chains.
 - `src/components/interactive/PocketOffsetSimulator.tsx`
   - Ahead, on-grid, and behind presets.
   - -60ms to +60ms offset range and adjustable tempo.
